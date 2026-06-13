@@ -33,7 +33,7 @@ export default function Layout() {
           transition={{ delay: 0.2 }}
           className="text-xl font-bold mb-6 px-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
         >
-          Learn
+          MindMesh
         </motion.h1>
         <nav className="flex-1 space-y-1">
           {navItems.map((item, i) => (

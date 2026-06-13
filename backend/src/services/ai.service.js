@@ -1,13 +1,10 @@
 const AI_PROVIDER = process.env.AI_PROVIDER || "openrouter";
 
 async function callAI(prompt, systemPrompt = "") {
-  if (AI_PROVIDER === "openrouter") {
-    return callOpenRouter(prompt, systemPrompt);
+  if (AI_PROVIDER === "openai") {
+    return callOpenAI(prompt, systemPrompt);
   }
-  if (AI_PROVIDER === "gemma") {
-    return callGemma(prompt, systemPrompt);
-  }
-  return callOpenAI(prompt, systemPrompt);
+  return callOpenRouter(prompt, systemPrompt);
 }
 
 async function callOpenRouter(prompt, systemPrompt) {
@@ -49,23 +46,6 @@ async function callOpenAI(prompt, systemPrompt) {
   });
   const data = await res.json();
   return data.choices?.[0]?.message?.content || "";
-}
-
-async function callGemma(prompt, systemPrompt) {
-  const fullPrompt = systemPrompt
-    ? `${systemPrompt}\n\n${prompt}`
-    : prompt;
-  const res = await fetch(process.env.GEMMA_API_URL || "http://localhost:11434/api/generate", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "gemma2:2b",
-      prompt: fullPrompt,
-      stream: false,
-    }),
-  });
-  const data = await res.json();
-  return data.response || "";
 }
 
 function parseJSON(text) {
